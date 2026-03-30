@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ფიბონაჩის ოლიმპიადა 2026 – RoCo Academy</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  // ⬇️ EmailJS პარამეტრები — შეიყვანეთ თქვენი:
+  // 1. გადადით https://www.emailjs.com და დარეგისტრირდით (უფასო)
+  // 2. Service ID: შეაერთეთ Gmail (Services → Add New Service)
+  // 3. Template ID: შექმენით შაბლონი (Email Templates)
+  // 4. Public Key: Account → General → Public Key
+  const EJS_SERVICE  = "service_xxxxxxx";   // ← თქვენი Service ID
+  const EJS_TEMPLATE = "template_xxxxxxx";  // ← თქვენი Template ID
+  const EJS_KEY      = "xxxxxxxxxxxxxxxxxxxx"; // ← თქვენი Public Key
+  emailjs.init({ publicKey: EJS_KEY });
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+Georgian:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c; --gold-light: #f0d080;
+    --dark: #0a0a0f; --dark2: #111118; --dark3: #1a1a28;
+    --accent: #e8c84a; --text: #e8e4d8; --muted: #7a7870;
+    --green: #4caf7a; --red: #e05555; --radius: 12px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--dark); color: var(--text); font-family: 'Noto Sans Georgian', sans-serif; min-height: 100vh; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; z-index: 0; background: radial-gradient(ellipse 60% 50% at 20% 20%, rgba(201,168,76,0.07) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 80% 80%, rgba(100,80,200,0.05) 0%, transparent 70%); pointer-events: none; }
+  .page { position: relative; z-index: 1; }
+
+  /* LOGIN */
+  #screen-login { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; gap: 2rem; }
+  .logo-badge { display: inline-block; border: 1px solid var(--gold); padding: 6px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 1.2rem; text-transform: uppercase; }
+  .logo-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem,5vw,3.5rem); font-weight: 900; color: var(--text); line-height: 1.1; text-align: center; }
+  .logo-title span { color: var(--gold); }
+  .logo-sub { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.05em; text-align: center; }
+  .logo-area { text-align: center; }
+
+  /* COUNTDOWN */
+  #countdown-box { background: var(--dark2); border: 1px solid rgba(201,168,76,0.25); border-radius: var(--radius); padding: 1.8rem 2.5rem; text-align: center; min-width: 320px; }
+  .cd-label { font-size: 0.7rem; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; margin-bottom: 1rem; }
+  .cd-digits { display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-family: 'IBM Plex Mono', monospace; }
+  .cd-unit { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .cd-num { font-size: 2.8rem; font-weight: 600; color: var(--gold); line-height: 1; min-width: 3ch; text-align: center; }
+  .cd-lbl { font-size: 0.6rem; color: var(--muted); letter-spacing: 0.1em; }
+  .cd-sep { font-size: 2rem; color: var(--gold); opacity: 0.5; margin-bottom: 1rem; }
+  .cd-message { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
+
+  /* FORM */
+  #login-form { background: var(--dark2); border: 1px solid rgba(255,255,255,0.07); border-radius: var(--radius); padding: 2rem 2.5rem; width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--text); border-bottom: 1px solid rgba(201,168,76,0.2); padding-bottom: 0.8rem; }
+  .field-label { font-size: 0.75rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; margin-bottom: 6px; display: block; }
+  .field-group { display: flex; flex-direction: column; }
+  input, select { background: var(--dark3); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 14px; color: var(--text); font-family: 'Noto Sans Georgian', sans-serif; font-size: 0.95rem; transition: border-color 0.2s; outline: none; width: 100%; }
+  input:focus, select:focus { border-color: var(--gold); }
+  select option { background: var(--dark3); }
+  .btn-primary { background: var(--gold); color: var(--dark); border: none; border-radius: 8px; padding: 14px; font-family: 'Noto Sans Georgian', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .error-msg { color: var(--red); font-size: 0.82rem; font-family: 'IBM Plex Mono', monospace; display: none; }
+  .error-msg.visible { display: block; }
+
+  /* TEST */
+  #screen-test { display: none; min-height: 100vh; }
+  .test-header { background: var(--dark2); border-bottom: 1px solid rgba(201,168,76,0.2); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; position: sticky; top: 0; z-index: 100; }
+  .test-student-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--gold); }
+  .test-info { font-size: 0.75rem; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+  .test-timer-box { background: var(--dark3); border: 1px solid rgba(201,168,76,0.3); border-radius: 8px; padding: 8px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 1.4rem; font-weight: 600; color: var(--gold); }
+  .test-timer-box.urgent { color: var(--red); border-color: var(--red); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+  .progress-bar-wrap { height: 3px; background: rgba(255,255,255,0.06); }
+  .progress-bar-fill { height: 100%; background: var(--gold); transition: width 0.5s ease; }
+  .category-tabs { display: flex; background: var(--dark2); border-bottom: 1px solid rgba(255,255,255,0.07); overflow-x: auto; }
+  .cat-tab { padding: 12px 20px; font-size: 0.8rem; font-family: 'IBM Plex Mono', monospace; cursor: pointer; border: none; background: transparent; color: var(--muted); border-bottom: 2px solid transparent; transition: all 0.2s; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+  .cat-tab:hover { color: var(--text); }
+  .cat-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .cat-badge { background: rgba(201,168,76,0.15); color: var(--gold); border-radius: 10px; padding: 1px 6px; font-size: 0.65rem; }
+  .test-body { padding: 2rem; max-width: 900px; margin: 0 auto; }
+  .category-section { display: none; }
+  .category-section.active { display: block; }
+  .cat-header { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(201,168,76,0.15); display: flex; align-items: baseline; gap: 1rem; }
+  .cat-header-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--gold); }
+  .cat-header-sub { font-size: 0.8rem; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+  .questions-grid { display: flex; flex-direction: column; gap: 1.2rem; }
+  .q-card { background: var(--dark2); border: 1px solid rgba(255,255,255,0.07); border-radius: var(--radius); padding: 1.4rem; transition: border-color 0.2s; }
+  .q-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--muted); margin-bottom: 0.6rem; }
+  .q-text { font-size: 1rem; line-height: 1.6; margin-bottom: 1.2rem; }
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .opt-btn { background: var(--dark3); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 14px; color: var(--text); font-family: 'Noto Sans Georgian', sans-serif; font-size: 0.9rem; cursor: pointer; transition: all 0.15s; text-align: left; display: flex; align-items: center; gap: 10px; }
+  .opt-btn:hover { border-color: var(--gold); background: rgba(201,168,76,0.06); }
+  .opt-btn.selected { border-color: var(--gold); background: rgba(201,168,76,0.12); color: var(--gold); }
+  .opt-letter { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-family: 'IBM Plex Mono', monospace; flex-shrink: 0; }
+  .test-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.07); }
+  .btn-nav { background: transparent; border: 1px solid rgba(201,168,76,0.3); border-radius: 8px; padding: 10px 22px; color: var(--gold); font-family: 'Noto Sans Georgian', sans-serif; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; }
+  .btn-nav:hover { background: rgba(201,168,76,0.08); }
+  .btn-nav:disabled { opacity: 0.3; cursor: default; }
+  .btn-submit { background: var(--green); border: none; border-radius: 8px; padding: 12px 28px; color: white; font-family: 'Noto Sans Georgian', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s; display: none; }
+  .btn-submit:hover { background: #5dcc8e; }
+  .btn-submit.visible { display: block; }
+
+  /* RESULT */
+  #screen-result { display: none; min-height: 100vh; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; gap: 2rem; }
+  .result-card { background: var(--dark2); border: 1px solid rgba(201,168,76,0.25); border-radius: 20px; padding: 3rem 3.5rem; max-width: 620px; width: 100%; text-align: center; }
+  .result-icon { font-size: 4rem; margin-bottom: 1rem; }
+  .result-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; margin-bottom: 0.5rem; }
+  .result-title.win { color: var(--gold); }
+  .result-title.lose { color: var(--muted); }
+  .result-score { font-family: 'IBM Plex Mono', monospace; font-size: 3.5rem; font-weight: 600; margin: 1rem 0; }
+  .result-score span { color: var(--muted); font-size: 2rem; }
+  .result-msg { font-size: 1rem; line-height: 1.8; margin: 1.2rem 0; }
+  .result-msg .hl { color: var(--gold); font-weight: 700; }
+  .result-detail { background: var(--dark3); border-radius: 10px; padding: 1rem 1.5rem; margin-top: 1.5rem; font-size: 0.85rem; color: var(--muted); font-family: 'IBM Plex Mono', monospace; line-height: 1.9; text-align: left; white-space: pre-line; }
+  .sending-msg { font-size: 0.8rem; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+
+  @media (max-width: 600px) {
+    .options-grid { grid-template-columns: 1fr; }
+    #login-form { padding: 1.5rem; }
+    .result-card { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body class="page">
+
+<!-- LOGIN -->
+<div id="screen-login">
+  <div class="logo-area">
+    <div class="logo-badge">RoCo Academy · 2026</div>
+    <h1 class="logo-title">ფიბონაჩის<br><span>ოლიმპიადა</span></h1>
+    <p class="logo-sub">მათემატიკის ონლაინ ტესტირება</p>
+  </div>
+
+  <div id="countdown-box">
+    <div class="cd-label">ტესტამდე დარჩა</div>
+    <div class="cd-digits">
+      <div class="cd-unit"><div class="cd-num" id="cd-h">--</div><div class="cd-lbl">სთ</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="cd-num" id="cd-m">--</div><div class="cd-lbl">წთ</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="cd-num" id="cd-s">--</div><div class="cd-lbl">წმ</div></div>
+    </div>
+    <div class="cd-message" id="cd-message">ტესტი დაიწყება 20:00 საათზე</div>
+  </div>
+
+  <form id="login-form" onsubmit="handleLogin(event)">
+    <div class="form-title">შესვლა</div>
+    <div class="field-group">
+      <label class="field-label">სახელი და გვარი</label>
+      <select id="student-select" required>
+        <option value="">— აირჩიეთ —</option>
+        <option value="0">გიგი მერებაშვილი</option>
+        <option value="1">ნინი სებისკვერაძე</option>
+        <option value="2">ლიკა მერებაშვილი</option>
+        <option value="3">თეიმურაზ ლომთაძე</option>
+        <option value="4">ელისო მაჩიტიძე</option>
+        <option value="5">საბა სამაშვილი</option>
+        <option value="6">Vladimir Kemulari</option>
+        <option value="7">Mia Kemularia</option>
+        <option value="8">გიორგი ჭავჭავაძე</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label class="field-label">კოდი (ტელ. ბოლო 4 ციფრი)</label>
+      <input type="text" id="code-input" placeholder="მაგ: 2225" maxlength="4" pattern="\d{4}" required>
+    </div>
+    <div class="error-msg" id="login-error">❌ კოდი არასწორია</div>
+    <button type="submit" class="btn-primary" id="login-btn">შესვლა →</button>
+  </form>
+</div>
+
+<!-- TEST -->
+<div id="screen-test">
+  <div class="test-header">
+    <div>
+      <div class="test-student-name" id="header-name"></div>
+      <div class="test-info" id="header-info"></div>
+    </div>
+    <div class="test-timer-box" id="test-timer">60:00</div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-bar" style="width:100%"></div></div>
+  <div class="category-tabs" id="cat-tabs"></div>
+  <div class="test-body" id="test-body"></div>
+</div>
+
+<!-- RESULT -->
+<div id="screen-result">
+  <div class="result-card" id="result-card"></div>
+  <div class="sending-msg" id="sending-msg"></div>
+</div>
+
+<script>
+// ─── STUDENTS ───────────────────────────────────────────────────────────────
+const STUDENTS = [
+  { name:"გიგი მერებაშვილი",  code:"1101", email:"gigimerebashvili8@gmail.com",  parent:"gigimerebashvili8@gmail.com",  grade:10, school:"კომაროვი N199" },
+  { name:"ნინი სებისკვერაძე", code:"1102", email:"nini_sebiskveradze@yahoo.com", parent:"Nini_sebiskveradze@yahoo.com", grade:10, school:"კომაროვი N199" },
+  { name:"ლიკა მერებაშვილი",  code:"1103", email:"itatomerebashvili@gmail.com",  parent:"itatomerebashvili@gmail.com",  grade:8,  school:"კომაროვი N199" },
+  { name:"თეიმურაზ ლომთაძე", code:"1104", email:"dedaketevani@gmail.com",        parent:"dedaketevani@gmail.com",        grade:3,  school:"ქუთაისის მე-3 სკოლა" },
+  { name:"ელისო მაჩიტიძე",   code:"1105", email:"elisomachitidze18@gmail.com",   parent:"elzamachaladze@gmail.com",      grade:11, school:"კომაროვი N199" },
+  { name:"საბა სამაშვილი",   code:"1106", email:"samashvilisaba26@gmail.com",    parent:"nina.allservice.ge@gmail.com",  grade:11, school:"Oakleaf School" },
+  { name:"Vladimir Kemulari", code:"1107", email:"Lado.kemularia2009@gmail.com",  parent:"Eka.aleksishvili@gmail.com",    grade:10, school:"European School" },
+  { name:"Mia Kemularia",     code:"1108", email:"Mia.kemularia2012@gmail.com",   parent:"Eka.aleksishvili@gmail.com",    grade:7,  school:"European School" },
+  { name:"გიორგი ჭავჭავაძე", code:"1109", email:"gchavchavadze7@gmail.com",      parent:"gchavchavadze7@gmail.com",      grade:7,  school:"მცხეთის N1 სკოლა" },
+];
+
+const ADMIN_EMAIL = "info@rocoacademy.ge";
+
+// ─── QUESTIONS (5 კატეგორია × 20 კითხვა) ──────────────────────────────────
+const CATEGORIES = [
+  { id:"basics", label:"საფუძვლები", emoji:"🔢", questions:[
+    {q:"ფიბონაჩის მიმდევრობა: 1,1,2,3,5,8,13,21 — მე-9 წევრი?", opts:["34","32","30","28"], ans:0},
+    {q:"F(1)=1, F(2)=1. F(10)=?", opts:["55","50","45","60"], ans:0},
+    {q:"F(n)=34, F(n-1)=21. F(n+1)=?", opts:["55","53","56","52"], ans:0},
+    {q:"ფიბო მიმდევრობის პირველი 10 წევრის ჯამი?", opts:["143","133","153","123"], ans:0},
+    {q:"F(12)=?", opts:["144","132","156","168"], ans:0},
+    {q:"F(7)=?", opts:["13","11","15","8"], ans:0},
+    {q:"F(1)+F(3)+F(5)+F(7) (კენტი ინდექსები) = ?", opts:["24","20","22","18"], ans:0},
+    {q:"F(5)=5, F(6)=8. F(8)=?", opts:["21","18","24","15"], ans:0},
+    {q:"პირველი 6 ფიბო წევრის ნამრავლი (1·1·2·3·5·8)?", opts:["240","120","480","60"], ans:0},
+    {q:"F(15)=?", opts:["610","590","620","600"], ans:0},
+    {q:"F(19)=4181, F(20)=6765. F(21)=?", opts:["10946","10000","11000","9999"], ans:0},
+    {q:"F(2)+F(4)+F(6)+F(8) (წყვილი ინდექსები) = ?", opts:["54","44","64","34"], ans:0},
+    {q:"0,1,1,2,3,5,8... (0-დან). F(6) — მე-7 წევრი = ?", opts:["8","5","13","3"], ans:0},
+    {q:"F(3)+F(6)+F(9) = 2+8+34 = ?", opts:["44","40","48","36"], ans:0},
+    {q:"89 ფიბო მიმდევრობის რომელ პოზიციაზეა?", opts:["11","10","12","9"], ans:0},
+    {q:"F(13)=?", opts:["233","200","211","244"], ans:0},
+    {q:"F(5)² = 25. კასინის წესი: F(4)·F(6)-F(5)² = 3·8-25 = ?", opts:["-1","1","0","-2"], ans:0},
+    {q:"100-მდე ფიბო-ების რაოდენობა (1,1,2,3,5,...,89)?", opts:["11","9","12","10"], ans:0},
+    {q:"F(4)+F(8)+F(12) = 3+21+144 = ?", opts:["168","148","158","178"], ans:0},
+    {q:"F(1)+F(2)+...+F(n) = F(n+2)-1. F(1)...F(6) ჯამი = F(8)-1 = ?", opts:["19","17","21","15"], ans:0},
+  ]},
+  { id:"ratio", label:"ოქროს კვეთა", emoji:"✦", questions:[
+    {q:"ოქროს კვეთის (φ) მიახლ. მნიშვნელობა?", opts:["1.618","1.414","1.732","2.718"], ans:0},
+    {q:"φ²=φ+1. φ²≈?", opts:["2.618","2.414","2.732","3.000"], ans:0},
+    {q:"F(n+1)/F(n) → ? (n→∞)", opts:["φ≈1.618","π≈3.14","e≈2.71","√2≈1.41"], ans:0},
+    {q:"F(10)/F(9)=55/34≈?", opts:["1.6176","1.5000","1.7000","1.6500"], ans:0},
+    {q:"1/φ=φ-1≈?", opts:["0.618","0.500","0.707","0.577"], ans:0},
+    {q:"φ=(1+√5)/2. √5≈2.236, ამიტომ φ≈?", opts:["1.618","1.500","1.720","1.550"], ans:0},
+    {q:"ოქროს მართკუთხედი: b=10, a=b·φ≈?", opts:["16.18","14.14","17.32","12.00"], ans:0},
+    {q:"φ-1/φ=?", opts:["1","φ","0.5","√5"], ans:0},
+    {q:"φ-ს კვადრატული განტოლება:", opts:["x²-x-1=0","x²+x-1=0","x²-x+1=0","x²+x+1=0"], ans:0},
+    {q:"ოქროს სპირალი გვხვდება:", opts:["ნაუტილუსის ნიჟარაში","კვადრატში","ტოლგვერდა სამკ-ში","წრეში"], ans:0},
+    {q:"F(8)/F(7)=21/13≈?", opts:["1.615","1.500","1.700","1.650"], ans:0},
+    {q:"cos(36°)=φ/2≈?", opts:["0.809","0.866","0.707","0.500"], ans:0},
+    {q:"1+1/(1+1/(1+...))=?", opts:["φ","π","√2","e"], ans:0},
+    {q:"ოქროს მართ-დან კვადრატის ამოჭრის შემდეგ:", opts:["ახალი ოქროს მართ-ია","კვადრატი","ნახ-წრე","სამკ-ია"], ans:0},
+    {q:"ოქროს კუთხე ≈ 137.5° გამოიყენება:", opts:["ფოთლების განლაგ-ში","ქიმიაში","კუბში","ფიზიკაში"], ans:0},
+    {q:"φ³=φ²+φ=?", opts:["4.236","3.618","4.000","5.000"], ans:0},
+    {q:"ორი მომდ. ფიბო-ის GCD ყოველთვის:", opts:["1","2","F(n)","F(n-1)"], ans:0},
+    {q:"ოქროს კვეთა გვხვდება პარფენონის: სიმ:სიგ≈?", opts:["1:φ","1:2","1:√2","1:π"], ans:0},
+    {q:"φ¹⁰≈?", opts:["122.99","100.00","150.00","200.00"], ans:0},
+    {q:"პენტაგონის დიაგ:გვ=d:1=?", opts:["φ","√2","π/2","√3"], ans:0},
+  ]},
+  { id:"patterns", label:"მიმდევრობები", emoji:"🔷", questions:[
+    {q:"ლუკასი: 2,1,3,4,7,11... მე-7 წევრი?", opts:["18","16","20","14"], ans:0},
+    {q:"3,5,8,13,21... (ფიბო-ტიპი). მომდევნო?", opts:["34","32","36","30"], ans:0},
+    {q:"ყოველი მე-3 ფიბო იყოფა:", opts:["2-ზე","3-ზე","5-ზე","7-ზე"], ans:0},
+    {q:"ყოველი მე-4 ფიბო იყოფა:", opts:["3-ზე","2-ზე","5-ზე","7-ზე"], ans:0},
+    {q:"ყოველი მე-5 ფიბო იყოფა:", opts:["5-ზე","3-ზე","2-ზე","7-ზე"], ans:0},
+    {q:"Tribonacci: 1,1,2,4,7,13... მომდევნო?", opts:["24","20","22","26"], ans:0},
+    {q:"Padovan: 1,1,1,2,2,3,4,5,7... მე-10?", opts:["9","8","10","7"], ans:0},
+    {q:"ფიბო mod 2 (ლუწი/კენტი) პერიოდი?", opts:["3","2","4","6"], ans:0},
+    {q:"ფიბო mod 3 (Pisano) პერიოდი?", opts:["8","6","4","12"], ans:0},
+    {q:"F(1)²+F(2)²+...+F(n)²=F(n)·F(n+1). F(1)²...F(7)²=F(7)·F(8)=?", opts:["273","260","286","250"], ans:0},
+    {q:"F(4)·F(6)-F(5)²=3·8-25=?", opts:["-1","1","0","-2"], ans:0},
+    {q:"F(3)·F(5)-F(4)²=2·5-9=?", opts:["1","-1","0","2"], ans:0},
+    {q:"F(n+m)=F(n-1)F(m)+F(n)F(m+1). F(6)=F(3+3)=F(2)F(3)+F(3)F(4)=1·2+2·3=?", opts:["8","6","10","5"], ans:0},
+    {q:"Zeckendorf: ნებ. მთელი გამოიხატება:", opts:["არამომდ. ფიბო-ების ჯამად","ოქ. კვეთის ჯამად","ლუკასების ნამრ-ად","მომდ. ფიბო-ების სხვ-ად"], ans:0},
+    {q:"2,2,4,6,10,16... (ფიბო·2). მე-7 წევრი?", opts:["26","24","28","22"], ans:0},
+    {q:"1³+1³+2³+3³+5³=?", opts:["160","140","180","120"], ans:0},
+    {q:"ყოველი მე-6 ფიბო იყოფა:", opts:["8-ზე","4-ზე","6-ზე","12-ზე"], ans:0},
+    {q:"F(2n)=F(n)·(2F(n+1)-F(n)). F(8)=F(4)·(2F(5)-F(4))=3·(10-3)=?", opts:["21","18","24","15"], ans:0},
+    {q:"ლუკასი L(n)=F(n-1)+F(n+1). L(5)=F(4)+F(6)=3+8=?", opts:["11","9","13","7"], ans:0},
+    {q:"F(1)+F(2)+...+F(10)=F(12)-1=144-1=?", opts:["143","141","145","139"], ans:0},
+  ]},
+  { id:"geometry", label:"გეომეტრია", emoji:"📐", questions:[
+    {q:"ოქროს სამკუთხედის კუთხეები:", opts:["36°-72°-72°","60°-60°-60°","45°-90°-45°","30°-60°-90°"], ans:0},
+    {q:"პენტაგრამის გვ:დიაგ=?", opts:["1:φ","1:π","1:√2","1:√3"], ans:0},
+    {q:"ფიბო კვ-ების ფართობები: 1²+1²+2²+3²+5²=?", opts:["40","35","45","30"], ans:0},
+    {q:"ოქ. მართ-ი (16.18×10). პერიმეტრი≈?", opts:["52.36","48.00","55.00","50.00"], ans:0},
+    {q:"პენტაგონის (5-კუთხ.) შიდა კუთხე?", opts:["108°","90°","120°","72°"], ans:0},
+    {q:"ოქ. სამ-ში ბისექ. ქმნის:", opts:["ახ. ოქ. სამ-ს","კვ-ს","ტოლგვ. სამ-ს","ოქ. მართ-ს"], ans:0},
+    {q:"ფიბო სპირალი ახლოა:", opts:["ლოგ. სპირალთან","არქ. სპირ-თან","ჰიპ. სპირ-თან","ფერმ. სპირ-თან"], ans:0},
+    {q:"ვარსკვლავის (☆) წვეროს კუთხე პენტაგრამაში?", opts:["36°","72°","45°","60°"], ans:0},
+    {q:"cos(36°)≈?", opts:["0.809","0.866","0.707","0.500"], ans:0},
+    {q:"ოქ. კუთხე≈137.5° — ფოთლოვნობაში გამოყ:", opts:["სინ-ის შეთვ. ოპტ-ს","ფერის გამოხ-ს","ზომის კონტ-ს","ფუნჯის სისქ-ს"], ans:0},
+    {q:"ოქ. მართ-ის დიაგ. (φ×1): d=?", opts:["√(φ²+1)","φ+1","√φ","2φ"], ans:0},
+    {q:"დოდეკ-ის (12 პენტ.) წვეროების რ-ბა?", opts:["20","12","8","6"], ans:0},
+    {q:"ფიბო კვ-ები 1,1,2,3,5,8. დიდის პერ-ი=?", opts:["32","24","40","16"], ans:0},
+    {q:"ოქ. ოვ-ი a/b=φ, b=5. a≈?", opts:["8.09","7.00","9.00","6.50"], ans:0},
+    {q:"36°-72°-72° სამ-ია:", opts:["ოქ. სამ-ია","ტოლგვ-ია","ოქ. მართ-ია","ტოლფხ-ია"], ans:0},
+    {q:"ფიბო კვ. 1,1,4,9,25,64 — ჯამი?", opts:["104","100","110","96"], ans:0},
+    {q:"ოქ. კვეთა Le Corbusier 'მოდ-ში' ეფუძ:", opts:["ოქ. კვეთს","√2-ს","π-ს","e-ს"], ans:0},
+    {q:"პენტაგონის გვ=1, d=?", opts:["φ","√2","π/2","√3"], ans:0},
+    {q:"ოქ. სამ-ი ბისექ-ს ემეორება: ეს არის:", opts:["ფრაქტალი","სიმეტ-ია","ინვ-ია","ტ-ია"], ans:0},
+    {q:"ფიბო სპ. F(n) კვ-ებით: 1+1+4+9+25+64=?", opts:["104","100","110","96"], ans:0},
+  ]},
+  { id:"applications", label:"გამოყენება", emoji:"🌿", questions:[
+    {q:"მზესუმზ-ის სპირ-ების ჩვ. რ-ბა:", opts:["34 და 55","10 და 20","6 და 12","15 და 25"], ans:0},
+    {q:"ფოთლოვნობა — ოქ. კუთხე≈137.5° ოპტ-ს:", opts:["სინ-ის შეთვ.","ფუნჯის სისქ-ს","ფერს","ფოთ-ის ზომ-ს"], ans:0},
+    {q:"ანანასის სპირ-ები:", opts:["8 და 13","4 და 8","6 და 10","5 და 9"], ans:0},
+    {q:"ფიბო ძიება (Fibonacci search) გამოიყ:", opts:["სორტ. მასივში ძ-ს","გრ. ტრ-ში","ჰეშ-ში","მეხ. გამ-ში"], ans:0},
+    {q:"ევკლ-ის ალგ. F(n),F(n+1)-ისთვის სჭ. ნაბ.:", opts:["n ნაბ-ი","1 ნაბ-ი","log(n) ნ.","n² ნ."], ans:0},
+    {q:"ფიბო-ის მატრ. ფორმ: [[1,1],[1,0]]ⁿ=?", opts:["[[F(n+1),F(n)],[F(n),F(n-1)]]","[[n,n],[1,1]]","[[F(n),0],[0,F(n)]]","[[1,F(n)],[F(n),1]]"], ans:0},
+    {q:"ბინეს ფორმ: F(n)=(φⁿ-ψⁿ)/√5. ψ=?", opts:["(1-√5)/2","(1+√5)/2","-φ","1/φ"], ans:0},
+    {q:"ფიბო retracement 61.8% — საიდ. მოდ.:", opts:["F(n)/F(n+1)→0.618","1/φ²","√φ-1","2/φ"], ans:0},
+    {q:"ფიბო კოდ-ა: მთელ რ-ებს ფიბო-ებ. ჯამ-ად — ეს:", opts:["უნივ. კოდ-ია","ჰაფ-ია","RLE","Base64"], ans:0},
+    {q:"DNA სპ: 34Å სიგ., 21Å სიგ. — ფიბო?", opts:["დიახ","არა","ნაწ-ბ-ით","სადაოა"], ans:0},
+    {q:"ყვ-ის ფურ-ების რ-ბა ხშ-ად ფიბო. მარგ-ი:", opts:["21","20","22","18"], ans:0},
+    {q:"შახ-ის 8×8. 8=F(?)", opts:["6","5","7","8"], ans:0},
+    {q:"ვიტრ. კაცი — სხ-ის პროპ-ები≈:", opts:["φ","π","√2","e"], ans:0},
+    {q:"ოქ. კვ-ი გრ-ში — კომპ-ის წ-ად:", opts:["კომპ. წ-ად","ტექ-ში","Shading-ში","Ray T-ში"], ans:0},
+    {q:"ფიბო heap — amortized O(1):", opts:["insert","delete-min","decrease-key","merge"], ans:0},
+    {q:"ფიბო კვ-ის ჯ-ვი (კურ-ლ. გამ-ბ.):", opts:["კურ-ლ. გამ-ბ.","ვ-ის გავ-ბ.","ქ-ის სიჩ-ს","ეკვ-ის სიგ-ს"], ans:0},
+    {q:"ლ. კორბ. 'მოდ-ი' ეფ-ება:", opts:["ოქ. კვეთს","√2-ს","π-ს","e-ს"], ans:0},
+    {q:"ოქ. სპ. ყ-ზე მკ-ოდ:", opts:["ნაუტ. ნიჟ-ში","სფ-ში","კვ-ში","ვ-ში"], ans:0},
+    {q:"ფიბო ჰეშ — ნაკ. კოლ. რად-გ:", opts:["ნაკ. კოლ-ია","სწ-ია","მეხ. ნაკ-ია","სტ-ულია"], ans:0},
+    {q:"ყ. მე-5 ფიბო (5,55,610...) იყ. 5-ზე. F(5)=5. F(10)=?", opts:["55","50","45","60"], ans:0},
+  ]},
+];
+
+// ─── STATE ──────────────────────────────────────────────────────────────────
+let currentStudent = null, currentCat = 0;
+let answers = {}, testEnded = false, timerInt = null, secsLeft = 3600;
+
+// ─── COUNTDOWN ──────────────────────────────────────────────────────────────
+function getTarget() {
+  const now = new Date(), t = new Date(now);
+  t.setHours(20,0,0,0);
+  if (now >= t) t.setDate(t.getDate()+1);
+  return t;
+}
+function tickCountdown() {
+  const diff = getTarget() - new Date();
+  if (diff <= 0) {
+    ['h','m','s'].forEach(u => document.getElementById('cd-'+u).textContent='00');
+    document.getElementById('cd-message').textContent='✅ ტესტი ახლა ხელმისაწვდომია!';
+    return;
+  }
+  const h=Math.floor(diff/3600000), m=Math.floor((diff%3600000)/60000), s=Math.floor((diff%60000)/1000);
+  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+}
+setInterval(tickCountdown,1000); tickCountdown();
+
+// ─── LOGIN ───────────────────────────────────────────────────────────────────
+function handleLogin(e) {
+  e.preventDefault();
+  const idx=parseInt(document.getElementById('student-select').value);
+  const code=document.getElementById('code-input').value.trim();
+  const err=document.getElementById('login-error');
+  if(isNaN(idx)){err.classList.add('visible');err.textContent='❌ მოსწავლე არ არჩეულა';return;}
+  if(code!==STUDENTS[idx].code){err.classList.add('visible');err.textContent='❌ კოდი არასწორია';return;}
+  err.classList.remove('visible');
+  currentStudent=STUDENTS[idx];
+  startTest();
+}
+
+// ─── TEST ────────────────────────────────────────────────────────────────────
+function startTest() {
+  document.getElementById('screen-login').style.display='none';
+  document.getElementById('screen-test').style.display='block';
+  document.getElementById('header-name').textContent=currentStudent.name;
+  document.getElementById('header-info').textContent=currentStudent.school+' · კლასი '+currentStudent.grade+' · 5×20=100 კითხვა · 1 საათი';
+  buildTabs(); buildQuestions(); showCat(0); startTimer();
+}
+
+function buildTabs() {
+  const el=document.getElementById('cat-tabs'); el.innerHTML='';
+  CATEGORIES.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className='cat-tab'+(i===0?' active':'');
+    b.id='tab-'+c.id;
+    b.innerHTML=c.emoji+' '+c.label+' <span class="cat-badge" id="badge-'+c.id+'">0/20</span>';
+    b.onclick=()=>showCat(i);
+    el.appendChild(b);
+  });
+}
+
+function buildQuestions() {
+  const body=document.getElementById('test-body'); body.innerHTML='';
+  const L=['ა','ბ','გ','დ'];
+  CATEGORIES.forEach((cat,ci)=>{
+    const sec=document.createElement('div');
+    sec.className='category-section'; sec.id='cat-'+cat.id;
+    let html=`<div class="cat-header"><div class="cat-header-title">${cat.emoji} ${cat.label}</div><div class="cat-header-sub">20 კითხვა · ყოველი 1 ქულა</div></div><div class="questions-grid">`;
+    cat.questions.forEach((q,qi)=>{
+      const k=cat.id+'_'+qi;
+      html+=`<div class="q-card" id="qcard-${k}"><div class="q-num">კითხვა ${qi+1}/20</div><div class="q-text">${q.q}</div><div class="options-grid">`;
+      q.opts.forEach((o,oi)=>{ html+=`<button class="opt-btn" id="opt-${k}-${oi}" onclick="pick('${cat.id}',${ci},${qi},${oi})"><span class="opt-letter">${L[oi]}</span>${o}</button>`; });
+      html+=`</div></div>`;
+    });
+    html+=`</div><div class="test-nav">
+      <button class="btn-nav" onclick="prevCat()" id="prev-${cat.id}" ${ci===0?'disabled':''}>← უკან</button>
+      <button class="btn-nav" onclick="nextCat()" id="next-${cat.id}" ${ci===CATEGORIES.length-1?'style="display:none"':''}>წინ →</button>
+      <button class="btn-submit ${ci===CATEGORIES.length-1?'visible':''}" id="sub-${cat.id}" onclick="submitTest()">✅ ტესტის დასრულება</button>
+    </div>`;
+    sec.innerHTML=html; body.appendChild(sec);
+  });
+}
+
+function showCat(idx) {
+  currentCat=idx;
+  document.querySelectorAll('.category-section').forEach((s,i)=>s.classList.toggle('active',i===idx));
+  document.querySelectorAll('.cat-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+}
+function nextCat(){if(currentCat<CATEGORIES.length-1)showCat(currentCat+1);}
+function prevCat(){if(currentCat>0)showCat(currentCat-1);}
+
+function pick(catId,ci,qi,oi) {
+  if(testEnded)return;
+  const k=catId+'_'+qi;
+  CATEGORIES[ci].questions[qi].opts.forEach((_,i)=>document.getElementById('opt-'+k+'-'+i).classList.remove('selected'));
+  answers[k]=oi;
+  document.getElementById('opt-'+k+'-'+oi).classList.add('selected');
+  const done=CATEGORIES[ci].questions.filter((_,i)=>answers[catId+'_'+i]!==undefined).length;
+  const badge=document.getElementById('badge-'+catId);
+  badge.textContent=done+'/20';
+  if(done===20){badge.style.color='var(--green)';badge.style.background='rgba(76,175,122,0.2)';}
+}
+
+// ─── TIMER ───────────────────────────────────────────────────────────────────
+function startTimer() {
+  secsLeft=3600;
+  const el=document.getElementById('test-timer'), bar=document.getElementById('progress-bar');
+  timerInt=setInterval(()=>{
+    secsLeft--;
+    const m=Math.floor(secsLeft/60), s=secsLeft%60;
+    el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    bar.style.width=(secsLeft/3600*100)+'%';
+    if(secsLeft<=300)el.classList.add('urgent');
+    if(secsLeft<=0){clearInterval(timerInt);submitTest();}
+  },1000);
+}
+
+// ─── SUBMIT ──────────────────────────────────────────────────────────────────
+function submitTest() {
+  if(testEnded)return; testEnded=true; clearInterval(timerInt);
+  let correct=0;
+  const det=[];
+  CATEGORIES.forEach((cat,ci)=>{
+    let cc=0;
+    cat.questions.forEach((q,qi)=>{ if(answers[cat.id+'_'+qi]===q.ans){correct++;cc++;} });
+    det.push(cat.emoji+' '+cat.label+': '+cc+'/20');
+  });
+  const passed=correct>=10;
+  showResult(correct,100,passed,det);
+  sendEmail(correct,100,passed,det);
+}
+
+function showResult(correct,total,passed,det) {
+  document.getElementById('screen-test').style.display='none';
+  const rs=document.getElementById('screen-result'); rs.style.display='flex';
+  const card=document.getElementById('result-card');
+  if(passed){
+    card.innerHTML=`<div class="result-icon">🏆</div>
+      <div class="result-title win">გილოცავთ!</div>
+      <div class="result-score">${correct} <span>/ ${total}</span></div>
+      <div class="result-msg">
+        <b>${currentStudent.name}</b>, თქვენ გადახვედით <span class="hl">ფინალში</span>!<br><br>
+        🌟 მიწვეული ხართ <span class="hl">ანტალიაში</span> — ფიბონაჩის ოლიმპიადის ფინალში.<br><br>
+        💰 <span class="hl">სასტუმრო + კვება: 600 EUR</span> + ბილეთი<br><br>
+        📞 ჩვენი წარმომადგენელი <span class="hl">ხვალ</span> დაგიკავშირდებათ.
+      </div>
+      <div class="result-detail">${det.join('\n')}</div>`;
+  } else {
+    card.innerHTML=`<div class="result-icon">📚</div>
+      <div class="result-title lose">ტესტი დასრულდა</div>
+      <div class="result-score">${correct} <span>/ ${total}</span></div>
+      <div class="result-msg">
+        სამწუხაროდ, <b>${currentStudent.name}</b>, ვერ გადახვედით ფინალში.<br><br>
+        გამსვლელი ზღვარია <span class="hl">10 სწორი პასუხი</span>.<br>
+        ნუ დაღლიხართ — გააგრძელეთ ვარჯიში! 💪
+      </div>
+      <div class="result-detail">${det.join('\n')}</div>`;
+  }
+}
+
+function sendEmail(correct,total,passed,det) {
+  const msg=document.getElementById('sending-msg');
+  msg.textContent='📧 შედეგი იგზავნება...';
+
+  const subj=passed
+    ?`ფიბონაჩი ოლიმპიადა - ${currentStudent.name} - ფინალში!`
+    :`ფიბონაჩი ოლიმპიადა - ${currentStudent.name} - ${correct}/${total}`;
+
+  const bodyText=passed
+    ?`გილოცავთ!\n${currentStudent.name} გადავიდა ფინალში!\nშედეგი: ${correct}/${total}\n\n${det.join('\n')}\n\nფინალი: ანტალია\nსასტუმრო+კვება: 600 EUR + ბილეთი\nჩვენი წარმომადგენელი ხვალ დაგიკავშირდება.`
+    :`${currentStudent.name} ვერ გადავიდა ფინალში.\nშედეგი: ${correct}/${total}\n\n${det.join('\n')}`;
+
+  const recipients=[currentStudent.email,currentStudent.parent,ADMIN_EMAIL].filter((v,i,a)=>v&&a.indexOf(v)===i);
+
+  // EmailJS-ით გაგზავნა (თუ კონფიგურირებულია)
+  if(EJS_KEY!=='xxxxxxxxxxxxxxxxxxxx') {
+    const sends=recipients.map(to=>
+      emailjs.send(EJS_SERVICE, EJS_TEMPLATE, {
+        to_email: to,
+        subject: subj,
+        message: bodyText,
+        student_name: currentStudent.name,
+        score: correct+'/'+total,
+        result: passed?'ფინალში!':'ვერ გადახვედი',
+        school: currentStudent.school,
+      })
+    );
+    Promise.all(sends)
+      .then(()=>{ msg.textContent='✅ შედეგი წარმატებით გაიგზავნა ყველა მიმღებთან!'; })
+      .catch(err=>{ console.error(err); fallbackMailto(recipients,subj,bodyText,msg); });
+  } else {
+    // Fallback: mailto (სანამ EmailJS არ არის დაყენებული)
+    fallbackMailto(recipients,subj,bodyText,msg);
+  }
+}
+
+function fallbackMailto(recipients,subj,body,msg) {
+  const a=document.createElement('a');
+  a.href=`mailto:${recipients.join(',')}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  a.style.display='none'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  msg.textContent='📧 გთხოვთ დაადასტუროთ ელ-ფოსტის გაგზავნა გახსნილ ფანჯარაში.';
+}
+</script>
+</body>
+</html>
